@@ -1,0 +1,18 @@
+[build]
+  publish = "site"
+
+# MAQUETTE : supprimer ce bloc à la mise en ligne (il cache le site à Google)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+[[redirects]]
+  from = "/en/*"
+  to = "/en/404.html"
+  status = 404
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
