@@ -1,4 +1,4 @@
-# Projet Netlify « jeu-les-vins-de-mano » : base directory = jeu
+# Projet Netlify « jeu-les-vins-de-mano » : dépôt les-vins-de-mano, base directory = jeu
 [build]
   publish = "."
   # ne republie le jeu que si le dossier jeu/ a changé
