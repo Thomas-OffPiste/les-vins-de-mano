@@ -1,7 +1,7 @@
 [build]
   publish = "site"
   # ne republie le site que si site/ ou ce fichier ont changé (le jeu a son propre projet)
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- site netlify.toml"
+  ignore = "[ \"$CACHED_COMMIT_REF\" = \"$COMMIT_REF\" ] && exit 1; git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- site netlify.toml"
 
 # MAQUETTE : supprimer ce bloc à la mise en ligne (il cache le site à Google)
 [[headers]]
