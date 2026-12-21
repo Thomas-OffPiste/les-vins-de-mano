@@ -9,4 +9,3 @@ Site de la famille, publié sur Netlify : https://les-vins-de-mano.netlify.app
 Chaque envoi sur la branche `main` republie le site automatiquement.
 
 - `jeu/` : le jeu de Mano, publié par un second projet Netlify (https://jeu-les-vins-de-mano.netlify.app) dont le dossier de base est `jeu`.
-
