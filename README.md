@@ -7,3 +7,5 @@ Site de la famille, publié sur Netlify : https://les-vins-de-mano.netlify.app
 - `netlify.toml` : réglages Netlify (dossier publié, en-têtes, redirections). Tant que le site est une maquette, il est caché aux moteurs de recherche (`noindex`).
 
 Chaque envoi sur la branche `main` republie le site automatiquement.
+
+- `jeu/` : le jeu de Mano, publié par un second projet Netlify (https://jeu-les-vins-de-mano.netlify.app) dont le dossier de base est `jeu`.

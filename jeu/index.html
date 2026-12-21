@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Le jeu de Mano</title>
+<link rel="icon" href="fleur.svg">
+<meta name="description" content="Thomas refait le site des Vins de Mano et il lui manque vos souvenirs. Une question à la fois, un coquelicot par réponse.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Les Vins de Mano">
+<meta property="og:url" content="https://jeu-les-vins-de-mano.netlify.app/">
+<meta property="og:title" content="Le jeu de Mano">
+<meta property="og:description" content="Un souvenir de vendange, un coquelicot qui pousse. Cinq minutes pour aider à raconter les Vins de Mano.">
+<meta property="og:image" content="https://jeu-les-vins-de-mano.netlify.app/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Le jeu de Mano : un grand coquelicot qui perd un pétale, au-dessus d'un champ de coquelicots">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Lora;src:url(fonts/lora-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Lora;src:url(fonts/lora-latin-wght-italic.woff2) format("woff2");font-weight:400 700;font-style:italic;font-display:swap}
+@font-face{font-family:Lato;src:url(fonts/lato-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Lato;src:url(fonts/lato-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--violet:#6C3579;--coquelicot:#E8403F;--profond:#C42A3A;--tige:#7A7A45;--voile:#F2ECF4;--encre:#231A28}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:18px/1.5 Lora,Georgia,serif;color:var(--encre);background:var(--voile);min-height:100dvh;display:flex;flex-direction:column}
+h1,h2{font-style:italic;font-weight:600;color:var(--violet);line-height:1.15;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+.ecran{display:none;flex:1;flex-direction:column;width:100%;max-width:640px;margin:0 auto;padding:28px 22px calc(84px + env(safe-area-inset-bottom))}
+.ecran.actif{display:flex}
+:focus-visible{outline:3px solid var(--coquelicot);outline-offset:3px}
+
+/* Accueil */
+#accueil .logo{width:170px;margin:10px 0 36px}
+#accueil h1{font-size:clamp(40px,11vw,58px);margin-bottom:18px}
+#accueil p{margin:0 0 16px}
+.regles{list-style:none;padding:0;margin:8px 0 28px}
+.regles li{padding:12px 0 12px 34px;border-top:1px solid rgba(108,53,121,.2);position:relative}
+.regles li::before{content:"";position:absolute;left:4px;top:15px;width:18px;height:28px;background:url(fleur.svg) center/contain no-repeat}
+.champ{display:block;font:700 15px/1.3 Lato,sans-serif;color:var(--violet);margin-bottom:8px}
+input[type=text],textarea{width:100%;border:2px solid rgba(108,53,121,.35);border-radius:14px;background:#fff;padding:14px 16px;font-size:18px}
+input[type=text]:focus,textarea:focus{border-color:var(--violet);outline:none}
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;background:var(--coquelicot);color:#fff;font:700 17px/1 Lato,sans-serif;padding:17px 26px;cursor:pointer;min-height:54px}
+.bouton:hover{background:var(--profond)}
+.bouton.doux{background:transparent;color:var(--violet);border:2px solid rgba(108,53,121,.35)}
+.bouton.doux:hover{border-color:var(--violet);background:#fff}
+.bouton[disabled]{opacity:.45;cursor:default}
+.large{width:100%}
+.petit{font:15px/1.4 Lato,sans-serif;color:#5d5163}
+
+fieldset.roles{border:0;padding:0;margin:22px 0 0}
+fieldset.roles legend{padding:0}
+.caves{display:grid;grid-template-columns:repeat(6,1fr);gap:0 6px;align-items:end;padding-top:34px}
+.caves label{cursor:pointer;-webkit-tap-highlight-color:transparent;border-bottom:4px solid var(--tige);padding:0 2px}
+.caves input{position:absolute;opacity:0;pointer-events:none}
+.caves .b{display:block}
+.caves svg{display:block;width:100%;max-width:104px;margin:0 auto;height:auto;transition:transform .35s cubic-bezier(.3,1.6,.5,1),filter .35s;transform-origin:50% 100%}
+.caves label:hover svg{transform:translateY(-4px) rotate(-2deg)}
+.caves input:checked+.b svg{transform:translateY(-16px) rotate(-5deg);filter:drop-shadow(0 12px 7px rgba(35,26,40,.28))}
+.caves input:focus-visible+.b svg{outline:3px solid var(--coquelicot);outline-offset:4px;border-radius:8px}
+.caves .b{position:relative}
+.caves .b::before{content:"";position:absolute;left:50%;bottom:4%;width:120%;aspect-ratio:1;transform:translateX(-50%) scale(.3);border-radius:50%;background:radial-gradient(closest-side,rgba(232,64,63,.32),rgba(232,64,63,0));opacity:0;transition:.4s}
+.caves input:checked+.b::before{opacity:1;transform:translateX(-50%) scale(1)}
+.caves input:checked+.b svg{transform:translateY(-18px) rotate(-4deg) scale(1.08)!important}
+.caves:has(input:checked) label:not(:has(input:checked)) svg{opacity:.38;filter:saturate(.35)}
+.caves:has(input:checked) label:has(input:checked){border-bottom-color:var(--coquelicot)}
+.caves .moi{position:absolute;left:50%;bottom:-2px;transform:translate(-50%,6px) scale(.6);background:var(--coquelicot);color:#fff;font:700 12px/1 Lato,sans-serif;font-style:normal;white-space:nowrap;padding:6px 10px;border-radius:999px;opacity:0;transition:.3s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.caves input:checked+.b .moi{opacity:1;transform:translate(-50%,0) scale(1)}
+@media(max-width:560px){.caves{grid-template-columns:repeat(3,1fr);row-gap:18px}}
+.choix{display:flex;flex-wrap:wrap;gap:8px}
+.choix label{cursor:pointer}
+.choix input{position:absolute;opacity:0;pointer-events:none}
+.choix span{display:inline-block;border:2px solid rgba(108,53,121,.3);background:#fff;border-radius:999px;padding:10px 15px;font:700 15px/1.1 Lato,sans-serif;color:var(--violet)}
+.choix input:checked+span{background:var(--violet);border-color:var(--violet);color:#fff}
+.choix input:focus-visible+span{outline:3px solid var(--coquelicot);outline-offset:2px}
+/* Jeu */
+.haut{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.haut .compte{font:700 15px/1.2 Lato,sans-serif;color:var(--violet)}
+.champ-fleurs{position:relative;height:86px;margin:0 -22px;border-bottom:2px solid rgba(122,122,69,.35);overflow:hidden}
+.champ-fleurs img{position:absolute;bottom:-4px;transform-origin:50% 100%;animation:pousse .7s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes pousse{from{transform:scaleY(0) rotate(var(--r))}to{transform:scaleY(1) rotate(var(--r))}}
+.champ-fleurs .vide{position:absolute;left:22px;right:22px;bottom:14px;font:italic 16px/1.3 Lora,serif;color:#8a7f8f}
+.themes{display:flex;gap:8px;overflow-x:auto;padding:16px 22px 4px;margin:0 -22px;scrollbar-width:none}
+.themes::-webkit-scrollbar{display:none}
+.themes button{flex:none;border:2px solid rgba(108,53,121,.25);background:#fff;border-radius:999px;padding:9px 15px;font:700 14px/1 Lato,sans-serif;color:var(--violet);cursor:pointer}
+.themes button[aria-pressed=true]{background:var(--violet);border-color:var(--violet);color:#fff}
+.carte{background:#fff;border-radius:22px;padding:26px 22px 22px;margin:18px 0 16px;box-shadow:0 1px 0 rgba(108,53,121,.08);position:relative}
+.carte .theme{font:700 14px/1.2 Lato,sans-serif;color:var(--profond);margin:0 0 12px}
+.carte h2{font-size:clamp(25px,6.6vw,31px);margin-bottom:6px}
+.carte .aide{margin:6px 0 0;font-size:16px;color:#6a5e70;font-style:italic}
+.carte.entre{animation:entre .45s ease both}
+@keyframes entre{from{opacity:0;transform:translateY(14px) rotate(-1.5deg)}to{opacity:1;transform:none}}
+.reponse{margin-top:18px}
+.reponse textarea{min-height:130px;resize:vertical}
+.reponse.mot textarea{min-height:58px}
+.outils{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.micro{display:inline-flex;align-items:center;gap:8px;border:2px solid rgba(108,53,121,.3);background:var(--voile);color:var(--violet);border-radius:999px;padding:10px 16px;font:700 15px/1 Lato,sans-serif;cursor:pointer}
+.micro svg{width:18px;height:18px}
+.micro.ecoute{background:var(--coquelicot);border-color:var(--coquelicot);color:#fff}
+.micro.ecoute svg{animation:bat 1s ease-in-out infinite}
+@keyframes bat{50%{transform:scale(1.2)}}
+ .actions[hidden]{display:none}.actions{display:grid;grid-template-columns:1fr 1.7fr;gap:10px;margin-top:auto;padding-top:8px}
+.fin-lien{margin-top:14px;text-align:center}
+.fin-lien button{background:none;border:0;color:var(--violet);font:700 15px/1.3 Lato,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:10px}
+.bravo{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--encre);color:#fff;border-radius:999px;padding:12px 20px;font:700 15px/1.2 Lato,sans-serif;opacity:0;pointer-events:none;transition:opacity .25s;max-width:90vw;text-align:center}
+.bravo.vu{opacity:1}
+
+/* Effeuiller */
+.effeuiller{display:flex;flex-direction:column;align-items:center;text-align:center;margin:10px 0 4px}
+.effeuiller[hidden]{display:none}
+.effeuiller .theme-a{font:700 14px/1.2 Lato,sans-serif;color:var(--profond);margin:6px 0 2px}
+.effeuiller .consigne{font:italic 18px/1.35 Lora,serif;color:var(--violet);margin:0 0 4px}
+.pavot:focus{outline:none}.pavot:focus-visible{outline:3px solid var(--coquelicot);outline-offset:6px;border-radius:50%}
+.pavot{cursor:pointer;width:min(300px,78vw);height:auto;overflow:visible;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pavot .petale{cursor:pointer;transform-box:view-box;transform-origin:150px 150px;transition:filter .2s}
+.pavot .petale:hover{filter:brightness(1.08)}
+.pavot .petale:focus{outline:none}.pavot .petale:focus-visible{filter:brightness(1.15) drop-shadow(0 0 4px #6C3579)}
+.pavot .petale.tombe.tombe{pointer-events:none;animation:tombe .7s cubic-bezier(.45,.05,.6,1) forwards}
+@keyframes tombe{30%{opacity:1}to{transform:translate(var(--dx),-230px) rotate(var(--rot)) scale(.7);opacity:0}}
+.pavot:not(.ouvert):hover .tete{transform:scale(1.08);transition:transform .2s}
+.pavot .tete{transform-box:view-box;transform-origin:150px 150px}
+.pavot.nait .petale{animation:nait .55s cubic-bezier(.3,1.5,.5,1) both}
+.pavot.nait g:nth-child(2) .petale{animation-delay:.06s}.pavot.nait g:nth-child(3) .petale{animation-delay:.12s}.pavot.nait g:nth-child(4) .petale{animation-delay:.18s}
+@keyframes nait{from{transform:scale(.2) rotate(-40deg);opacity:0}to{transform:none;opacity:1}}
+.pavot.ouvert .tete{animation:coeur .6s ease both}
+@keyframes coeur{50%{transform:scale(1.25)}100%{transform:scale(0);opacity:0}}
+.effeuiller .reste{font:700 14px/1 Lato,sans-serif;color:#8a7f8f;margin:2px 0 0}
+.effeuiller .tout{margin-top:8px;background:none;border:0;color:var(--violet);font:700 14px/1 Lato,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:8px}
+/* Palier */
+.palier{background:#fff;border-radius:22px;padding:28px 22px;margin:18px 0 16px;text-align:center;animation:entre .45s ease both}
+.palier[hidden]{display:none}
+.palier-fleur{width:30px}
+.palier h2{font-size:clamp(26px,7vw,32px);margin:8px 0 10px}
+.palier p{margin:0 0 20px}
+.photos{background:#fff;border-radius:18px;padding:20px 18px;margin:0 0 22px}
+.photos h2{font-size:24px;margin-bottom:6px}
+.photos .petit{margin:0 0 14px}
+.ajout{position:relative;overflow:hidden}
+.ajout input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.ajout:focus-within{outline:3px solid var(--coquelicot);outline-offset:3px}
+.vignettes{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.vignettes:empty{display:none}
+.vignettes li{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--voile)}
+.vignettes img{width:100%;height:100%;object-fit:cover;display:block}
+.vignettes button{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(35,26,40,.75);color:#fff;font:700 18px/1 Lato,sans-serif;cursor:pointer}
+/* Merci */
+#merci{text-align:center;justify-content:center}
+#merci h1{font-size:clamp(40px,11vw,56px);margin:10px 0 14px}
+.merci-chapo{font-size:21px;margin:0 0 12px}
+.merci-champ{position:relative;height:150px;margin:0 -22px 6px;border-bottom:3px solid var(--tige)}
+.merci-champ img{position:absolute;bottom:-3px;transform-origin:50% 100%;animation:pousse .8s cubic-bezier(.3,1.4,.5,1) both}
+/* Fin */
+#fin h1{font-size:clamp(36px,9vw,48px);margin:8px 0 14px}
+.recap{list-style:none;padding:0;margin:18px 0 26px}
+.recap li{background:#fff;border-radius:16px;padding:16px 18px;margin-bottom:10px}
+.recap .q{font:700 14px/1.35 Lato,sans-serif;color:var(--violet);margin:0 0 6px}
+.recap .r{margin:0;white-space:pre-wrap}
+.pile{display:grid;gap:10px}
+.etat{margin:14px 0 0;font:700 16px/1.4 Lato,sans-serif;color:var(--tige)}
+.etat.erreur{color:var(--profond)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<form name="jeu-famille" method="POST" data-netlify="true" netlify-honeypot="pot" hidden>
+<input name="prenom"><textarea name="reponses"></textarea><input name="nombre"><input name="pot"><input type="file" name="photo1"><input type="file" name="photo2"><input type="file" name="photo3"><input type="file" name="photo4"><input type="file" name="photo5"><input type="file" name="photo6">
+</form>
+
+<section class="ecran actif" id="accueil">
+<img class="logo" src="logo.svg" alt="Les Vins de Mano">
+<h1>Le jeu de Mano.</h1>
+<p>On refait le site des Vins de Mano. Les photos, on les a. Ce qui manque, ce sont vos souvenirs, vos mots, vos plats, vos histoires de vendanges.</p>
+<ul class="regles">
+<li>Touchez le coquelicot : ses pétales s'envolent et la question apparaît.</li><li>Répondez en trois mots ou en trois pages.</li>
+<li>Pas envie d'écrire ? Touchez le micro et racontez.</li>
+<li>Une question ne vous inspire pas ? Passez, il y en a d'autres.</li>
+<li>Chaque réponse fait pousser un coquelicot. Visez le champ entier.</li>
+</ul>
+<label class="champ" for="prenom">Votre prénom, pour qu'on sache qui raconte</label>
+<input type="text" id="prenom" autocomplete="given-name" maxlength="40" placeholder="Votre prénom">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gv" x1="0" x2="1"><stop offset="0" stop-color="#2a1430"/><stop offset=".35" stop-color="#4a2556"/><stop offset=".6" stop-color="#3a1d44"/><stop offset="1" stop-color="#1d0e22"/></linearGradient>
+<linearGradient id="gj" x1="0" x2="1"><stop offset="0" stop-color="#7a2a68"/><stop offset=".35" stop-color="#b04f9a"/><stop offset=".6" stop-color="#9a3f86"/><stop offset="1" stop-color="#6a2259"/></linearGradient>
+<linearGradient id="gc" x1="0" x2="1"><stop offset="0" stop-color="#4f2459"/><stop offset=".4" stop-color="#8a4c98"/><stop offset="1" stop-color="#4f2459"/></linearGradient>
+</defs></svg>
+<fieldset class="roles"><legend class="champ">Et dans la famille, quelle cuvée êtes-vous ?</legend><div class="caves" id="roles"><label><input type="radio" name="role" value="petit" aria-label="Petit-enfant de Mano"><span class="b"><svg viewBox="0 0 100 270" aria-hidden="true">
+<path d="M41 8h18v72c0 20 29 32 29 66v108q0 10-10 10H22q-10 0-10-10V146c0-34 29-46 29-66z" fill="url(#gv)"/>
+<path d="M45 20v58c0 18-20 30-24 58" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="4" stroke-linecap="round"/>
+<path d="M22 252v-60" stroke="#fff" stroke-opacity=".12" stroke-width="3" stroke-linecap="round"/>
+<rect x="39" y="4" width="22" height="52" rx="3" fill="url(#gc)"/><path d="M39 46h22M39 50h22" stroke="#2a1430" stroke-opacity=".35"/>
+<rect x="17" y="158" width="66" height="78" rx="3" fill="#FBF8F2"/><rect x="20.5" y="161.5" width="59" height="71" rx="2" fill="none" stroke="#6C3579" stroke-opacity=".35"/>
+<g class="pav"><circle cx="50" cy="176" r="7.5" fill="#E8403F"/><circle cx="46" cy="173" r="5" fill="#ef5a55"/><circle cx="50" cy="176" r="2.6" fill="#2a1430"/></g>
+<text x="50" y="195" text-anchor="middle" font-family="Lato,sans-serif" font-weight="700" font-size="6.5" letter-spacing="1.2" fill="#C42A3A">CUVÉE</text>
+<text text-anchor="middle" font-family="Lora,serif" font-style="italic" font-weight="600" font-size="10.2" fill="#6C3579"><tspan x="50" y="210">Petit-enfant</tspan><tspan x="50" y="223">de Mano</tspan></text>
+</svg><i class="moi">C'est moi !</i></span></label><label><input type="radio" name="role" value="enfantmano" aria-label="Enfant de Mano"><span class="b"><svg viewBox="0 0 100 270" aria-hidden="true">
+<path d="M41 8h18v72c0 20 29 32 29 66v108q0 10-10 10H22q-10 0-10-10V146c0-34 29-46 29-66z" fill="url(#gv)"/>
+<path d="M45 20v58c0 18-20 30-24 58" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="4" stroke-linecap="round"/>
+<path d="M22 252v-60" stroke="#fff" stroke-opacity=".12" stroke-width="3" stroke-linecap="round"/>
+<rect x="39" y="4" width="22" height="52" rx="3" fill="url(#gc)"/><path d="M39 46h22M39 50h22" stroke="#2a1430" stroke-opacity=".35"/>
+<rect x="17" y="158" width="66" height="78" rx="3" fill="#FBF8F2"/><rect x="20.5" y="161.5" width="59" height="71" rx="2" fill="none" stroke="#6C3579" stroke-opacity=".35"/>
+<g class="pav"><circle cx="50" cy="176" r="7.5" fill="#E8403F"/><circle cx="46" cy="173" r="5" fill="#ef5a55"/><circle cx="50" cy="176" r="2.6" fill="#2a1430"/></g>
+<text x="50" y="195" text-anchor="middle" font-family="Lato,sans-serif" font-weight="700" font-size="6.5" letter-spacing="1.2" fill="#C42A3A">CUVÉE</text>
+<text text-anchor="middle" font-family="Lora,serif" font-style="italic" font-weight="600" font-size="10.2" fill="#6C3579"><tspan x="50" y="210">Enfant</tspan><tspan x="50" y="223">de Mano</tspan></text>
+</svg><i class="moi">C'est moi !</i></span></label><label><input type="radio" name="role" value="gendre" aria-label="Gendre ou belle-fille"><span class="b"><svg viewBox="0 0 100 270" aria-hidden="true">
+<path d="M41 8h18v72c0 20 29 32 29 66v108q0 10-10 10H22q-10 0-10-10V146c0-34 29-46 29-66z" fill="url(#gv)"/>
+<path d="M45 20v58c0 18-20 30-24 58" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="4" stroke-linecap="round"/>
+<path d="M22 252v-60" stroke="#fff" stroke-opacity=".12" stroke-width="3" stroke-linecap="round"/>
+<rect x="39" y="4" width="22" height="52" rx="3" fill="url(#gc)"/><path d="M39 46h22M39 50h22" stroke="#2a1430" stroke-opacity=".35"/>
+<rect x="17" y="158" width="66" height="78" rx="3" fill="#FBF8F2"/><rect x="20.5" y="161.5" width="59" height="71" rx="2" fill="none" stroke="#6C3579" stroke-opacity=".35"/>
+<g class="pav"><circle cx="50" cy="176" r="7.5" fill="#E8403F"/><circle cx="46" cy="173" r="5" fill="#ef5a55"/><circle cx="50" cy="176" r="2.6" fill="#2a1430"/></g>
+<text x="50" y="195" text-anchor="middle" font-family="Lato,sans-serif" font-weight="700" font-size="6.5" letter-spacing="1.2" fill="#C42A3A">CUVÉE</text>
+<text text-anchor="middle" font-family="Lora,serif" font-style="italic" font-weight="600" font-size="10.2" fill="#6C3579"><tspan x="50" y="210">Gendre ou</tspan><tspan x="50" y="223">belle-fille</tspan></text>
+</svg><i class="moi">C'est moi !</i></span></label><label><input type="radio" name="role" value="cousin" aria-label="Cousin ou cousine"><span class="b"><svg viewBox="0 0 100 270" aria-hidden="true">
+<path d="M41 8h18v72c0 20 29 32 29 66v108q0 10-10 10H22q-10 0-10-10V146c0-34 29-46 29-66z" fill="url(#gv)"/>
+<path d="M45 20v58c0 18-20 30-24 58" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="4" stroke-linecap="round"/>
+<path d="M22 252v-60" stroke="#fff" stroke-opacity=".12" stroke-width="3" stroke-linecap="round"/>
+<rect x="39" y="4" width="22" height="52" rx="3" fill="url(#gc)"/><path d="M39 46h22M39 50h22" stroke="#2a1430" stroke-opacity=".35"/>
+<rect x="17" y="158" width="66" height="78" rx="3" fill="#FBF8F2"/><rect x="20.5" y="161.5" width="59" height="71" rx="2" fill="none" stroke="#6C3579" stroke-opacity=".35"/>
+<g class="pav"><circle cx="50" cy="176" r="7.5" fill="#E8403F"/><circle cx="46" cy="173" r="5" fill="#ef5a55"/><circle cx="50" cy="176" r="2.6" fill="#2a1430"/></g>
+<text x="50" y="195" text-anchor="middle" font-family="Lato,sans-serif" font-weight="700" font-size="6.5" letter-spacing="1.2" fill="#C42A3A">CUVÉE</text>
+<text text-anchor="middle" font-family="Lora,serif" font-style="italic" font-weight="600" font-size="10.2" fill="#6C3579"><tspan x="50" y="210">Cousin ou</tspan><tspan x="50" y="223">cousine</tspan></text>
+</svg><i class="moi">C'est moi !</i></span></label><label><input type="radio" name="role" value="ami" aria-label="Ami de la famille"><span class="b"><svg viewBox="0 0 100 270" aria-hidden="true">
+<path d="M41 8h18v72c0 20 29 32 29 66v108q0 10-10 10H22q-10 0-10-10V146c0-34 29-46 29-66z" fill="url(#gv)"/>
+<path d="M45 20v58c0 18-20 30-24 58" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="4" stroke-linecap="round"/>
+<path d="M22 252v-60" stroke="#fff" stroke-opacity=".12" stroke-width="3" stroke-linecap="round"/>
+<rect x="39" y="4" width="22" height="52" rx="3" fill="url(#gc)"/><path d="M39 46h22M39 50h22" stroke="#2a1430" stroke-opacity=".35"/>
+<rect x="17" y="158" width="66" height="78" rx="3" fill="#FBF8F2"/><rect x="20.5" y="161.5" width="59" height="71" rx="2" fill="none" stroke="#6C3579" stroke-opacity=".35"/>
+<g class="pav"><circle cx="50" cy="176" r="7.5" fill="#E8403F"/><circle cx="46" cy="173" r="5" fill="#ef5a55"/><circle cx="50" cy="176" r="2.6" fill="#2a1430"/></g>
+<text x="50" y="195" text-anchor="middle" font-family="Lato,sans-serif" font-weight="700" font-size="6.5" letter-spacing="1.2" fill="#C42A3A">CUVÉE</text>
+<text text-anchor="middle" font-family="Lora,serif" font-style="italic" font-weight="600" font-size="10.2" fill="#6C3579"><tspan x="50" y="210">Ami de</tspan><tspan x="50" y="223">la famille</tspan></text>
+</svg><i class="moi">C'est moi !</i></span></label><label><input type="radio" name="role" value="enfant" aria-label="Moins de 18 ans, jus de raisin"><span class="b jus"><svg viewBox="0 0 100 270" aria-hidden="true">
+<path d="M38 70h24v18c0 10 24 16 24 44v122q0 10-10 10H24q-10 0-10-10V132c0-28 24-34 24-44z" fill="url(#gj)"/>
+<path d="M42 92c-4 10-18 16-20 40v90" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="4" stroke-linecap="round"/>
+<rect x="34" y="54" width="32" height="20" rx="4" fill="#E8403F"/><path d="M38 58v12M43 58v12M48 58v12M53 58v12M58 58v12M63 58v12" stroke="#C42A3A" stroke-width="1.4"/>
+<rect x="19" y="150" width="62" height="86" rx="6" fill="#FBF8F2"/>
+<g fill="#6C3579"><circle cx="45" cy="168" r="3.6"/><circle cx="53" cy="168" r="3.6"/><circle cx="49" cy="174" r="3.6"/><circle cx="57" cy="174" r="3.6" opacity=".75"/><circle cx="41" cy="174" r="3.6" opacity=".75"/><circle cx="45" cy="180" r="3.6"/><circle cx="53" cy="180" r="3.6"/><circle cx="49" cy="186" r="3.6"/></g><path d="M49 164l4-6" stroke="#7A7A45" stroke-width="2" stroke-linecap="round"/><path d="M53 160c4-3 8-2 10 1" fill="none" stroke="#7A7A45" stroke-width="1.6" stroke-linecap="round"/>
+<text x="50" y="203" text-anchor="middle" font-family="Lato,sans-serif" font-weight="700" font-size="6.5" letter-spacing=".5" fill="#C42A3A">JUS DE RAISIN</text>
+<text text-anchor="middle" font-family="Lora,serif" font-style="italic" font-weight="600" font-size="11" fill="#9a3f86"><tspan x="50" y="217">Moins de</tspan><tspan x="50" y="230">18 ans</tspan></text>
+</svg><i class="moi">C'est moi !</i></span></label></div><p class="petit" style="margin:10px 0 0">Touchez votre bouteille. Les moins de 18 ans ont droit au jus de raisin.</p></fieldset>
+<p class="petit" style="margin:16px 0 22px">Vos réponses arrivent à Thomas. Rien n'est mis en ligne sans votre accord.</p>
+<button class="bouton large" id="commencer" disabled>Commencer</button>
+</section>
+
+<section class="ecran" id="jeu">
+<div class="haut"><span class="compte" id="compte" aria-live="polite"></span><span class="petit" id="salut"></span></div>
+<div class="champ-fleurs" id="fleurs" aria-hidden="true"><span class="vide">Votre champ est encore vide.</span></div>
+<div class="themes" id="themes" role="group" aria-label="Choisir un thème"></div>
+<div class="effeuiller" id="effeuiller" hidden>
+<p class="theme-a" id="theme-a"></p>
+<p class="consigne">Touchez le coquelicot pour découvrir la question.</p>
+<svg class="pavot" id="pavot" viewBox="0 0 300 330" role="button" tabindex="0" aria-label="Découvrir la question">
+<path d="M150 190 C152 240 146 285 150 330" fill="none" stroke="#7A7A45" stroke-width="6" stroke-linecap="round"/>
+<g id="petales"></g>
+<g class="tete"><circle cx="150" cy="150" r="30" fill="#3a1d44"/><circle cx="150" cy="150" r="13" fill="#6C3579"/>
+<g fill="#231A28"><circle cx="150" cy="112" r="4"/><circle cx="177" cy="123" r="4"/><circle cx="188" cy="150" r="4"/><circle cx="177" cy="177" r="4"/><circle cx="150" cy="188" r="4"/><circle cx="123" cy="177" r="4"/><circle cx="112" cy="150" r="4"/><circle cx="123" cy="123" r="4"/></g></g>
+</svg>
+</div>
+<div class="palier" id="palier" hidden>
+<img src="fleur.svg" alt="" class="palier-fleur">
+<h2 id="palier-titre"></h2>
+<p>Vous pouvez envoyer vos réponses maintenant. Ou, si l'envie vous prend, continuer : il reste plein de questions.</p>
+<div class="pile"><button class="bouton large" id="palier-fin" type="button">Envoyer mes réponses</button><button class="bouton doux large" id="palier-suite" type="button">Encore des questions</button></div>
+</div>
+<article class="carte" id="carte" aria-live="polite">
+<p class="theme" id="theme"></p>
+<h2 id="question"></h2>
+<p class="aide" id="aide" hidden></p>
+<div class="reponse" id="zone">
+<label class="champ" for="texte" style="position:absolute;left:-9999px">Votre réponse</label>
+<textarea id="texte" placeholder="Votre réponse…"></textarea>
+<div class="outils"><button class="micro" id="micro" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Raconter à voix haute</span></button></div>
+</div>
+</article>
+<div class="actions"><button class="bouton doux" id="passer" type="button">Passer</button><button class="bouton" id="valider" type="button" disabled>Planter ma réponse</button></div>
+<div class="fin-lien"><button type="button" id="finir" hidden>J'ai fini, je les envoie à Thomas</button></div>
+</section>
+
+<section class="ecran" id="fin">
+<img src="fleur.svg" alt="" style="width:34px">
+<h1 id="fin-titre">Votre champ.</h1>
+<p id="fin-texte"></p>
+<ul class="recap" id="recap"></ul>
+<section class="photos"><h2>Des photos à partager ?</h2>
+<p class="petit">Vendanges, repas, apéros, beaux moments autour des Vins de Mano : si vous en avez, ajoutez-en quelques-unes. Rien d'obligatoire. Jusqu'à 6 photos, elles partent avec vos réponses.</p>
+<label class="bouton doux large ajout"><input type="file" id="fichiers" accept="image/*" multiple>Ajouter des photos</label>
+<ul class="vignettes" id="vignettes"></ul></section>
+<div class="pile">
+<button class="bouton large" id="envoyer" type="button">Envoyer à Thomas</button>
+<button class="bouton doux large" id="partager" type="button" hidden>Envoyer par message</button>
+<button class="bouton doux large" id="copier" type="button">Copier mes réponses</button>
+<button class="bouton doux large" id="rejouer" type="button">Encore des questions</button>
+</div>
+<p class="etat" id="etat" role="status"></p>
+<p class="petit" style="margin-top:22px">Une vidéo, ou plus de 6 photos ? Envoyez-les à Thomas par WhatsApp.</p>
+</section>
+
+<section class="ecran" id="merci">
+<div class="merci-champ" aria-hidden="true" id="merci-champ"></div>
+<h1 id="merci-titre">C'est bien arrivé&nbsp;!</h1>
+<p class="merci-chapo" id="merci-texte"></p>
+<p>Merci d'avoir joué. Vos souvenirs vont aider à raconter les Vins de Mano.</p>
+<div class="pile" style="margin-top:28px"><button class="bouton large" id="merci-suite" type="button">Répondre à d'autres questions</button></div>
+<p class="petit" style="margin-top:16px">Vous pouvez revenir quand vous voulez : vos réponses restent sur ce téléphone, et seules les nouvelles seront à envoyer.</p>
+</section>
+<div class="bravo" id="bravo" role="status"></div>
+
+<script>
+const Q=[
+// Qui es-tu
+["Qui es-tu ?","Présentez-vous en une phrase, comme à un inconnu qui passe au cuvage."],
+["Qui es-tu ?","Votre rôle aux vendanges, honnêtement ?","Coupeur, porteur, trieur, cuisinier, ou spécialiste de la pause."],
+["Qui es-tu ?","Si vous étiez un outil du cuvage, lequel seriez-vous, et pourquoi ?","Le sécateur, le seau, le densimètre, le pressoir, la barrique…"],
+["Qui es-tu ?","Ce que vous faites dans la vie, en dehors du vin."],
+["Qui es-tu ?","Un talent caché que la famille ne connaît pas encore."],
+// Mano
+["Mano","Votre premier souvenir de Mano dans les vignes ou à la cave."],
+["Mano","Une phrase que Mano répète souvent."],
+["Mano","Ce que Mano cuisine mieux que personne."],
+["Mano","Pourquoi les coquelicots, d'après vous ?"],
+["Mano","Si vous deviez dire merci à Mano pour une seule chose ?"],
+// Vendanges
+["Les vendanges","Votre toute première vendange : quel âge, quelle année, qu'est-ce qui vous a marqué ?"],
+["Les vendanges","Votre meilleur souvenir de vendange."],
+["Les vendanges","La pire galère de vendange.","Un orage, des guêpes, la remorque, un seau perdu…"],
+["Les vendanges","La chanson ou la blague qui revient chaque année."],
+["Les vendanges","Qui triche le plus au remplissage des seaux ? On ne le répétera pas."],
+["Les vendanges","Votre moment préféré de la journée de vendange."],
+["Les vendanges","Qu'est-ce qu'on mange au repas des vendanges ?"],
+["Les vendanges","Un mot ou une expression qu'on n'entend que chez nous, aux vendanges."],
+["Les vendanges","Les premières vendanges des Vins de Mano, c'était quelle année ? Si vous savez, ou si vous avez une idée."],
+// Le vin
+["Le vin","Les Vins de Mano en trois mots."],
+["Le vin","Ce que ce vin représente pour vous, en une phrase."],
+["Le vin","Nouveau ou fût de chêne ? Défendez votre camp."],
+["Le vin","Votre millésime préféré, et pourquoi."],
+["Le vin","Où avez-vous bu le verre de Mano le plus mémorable ?"],
+["Le vin","À qui l'avez-vous fait goûter, et qu'est-ce qu'il a dit ?"],
+["Le vin","Le soir du Beaujolais Nouveau, chez vous, ça se passe comment ?"],
+// À table
+["À table","Votre plat préféré avec le Nouveau."],
+["À table","Votre plat préféré avec le fût de chêne."],
+["À table","La recette de famille qu'il faudrait absolument mettre sur le site.","Avec les quantités, si vous les avez. Ou à peu près."],
+["À table","Ce qui sort du four à pain et qu'on attend le plus."],
+["À table","Le saucisson brioché : qui le fait, et quel est le secret ?"],
+["À table","Le dessert des grandes occasions."],
+// Lieux
+["Les lieux","Votre coin préféré : la vigne, le cuvage, la cave ou le four ?"],
+["Les lieux","Une odeur qui vous ramène tout de suite à Pommiers."],
+["Les lieux","Ce qu'on voit depuis les vignes et qu'un visiteur ne remarquerait pas."],
+["Les lieux","Un objet de la cave ou du cuvage qui a une histoire."],
+// Archives
+["Archives","Une vieille photo de vendange que vous aimez : racontez-la.","Et envoyez-la à Thomas par WhatsApp."],
+["Archives","La plus vieille étiquette ou bouteille de Mano que vous ayez gardée."],
+// Express
+["En un mot","Le bruit des vendanges ?",null,1],
+["En un mot","La couleur des Vins de Mano ?",null,1],
+["En un mot","Un animal qui ressemblerait à notre vin ?",null,1],
+["En un mot","Votre saison préférée à la vigne ?",null,1],
+["En un mot","Mano en un mot ?",null,1],
+["En un mot","Jean-Mi en un mot ?",null,1],
+["En un mot","Le mot de la fin, sur la dernière page du site ?",null,1],
+];
+const SPECIAL={
+mano:[["Pour Mano","Vos vignes, votre père : comment tout a commencé ?"],["Pour Mano","Le jour où vous avez décidé de faire votre propre vin."],["Pour Mano","Ce que vous voudriez qu'on dise de vos vins dans cinquante ans."]],
+jeanmi:[["Pour Jean-Mi","L'année la plus difficile à la vigne."],["Pour Jean-Mi","L'année la plus belle."],["Pour Jean-Mi","Votre geste préféré, de la taille à la mise en bouteille."],["Pour Jean-Mi","Comment est née la première barrique, en 2005 ?"]]
+};
+const ROLE={
+petit:[["Rien que pour vous","Votre plus vieux souvenir de vendange chez Mano."],["Rien que pour vous","Ce que vous faisiez aux vendanges quand vous étiez petit, et ce que vous y faites maintenant."],["Rien que pour vous","Un moment avec Mano, votre grand-mère, que vous n'oublierez pas."],["Rien que pour vous","La première fois qu'on vous a laissé goûter le vin."],["Rien que pour vous","Ce que vous aimeriez transmettre de tout ça à vos propres enfants."]],
+enfantmano:[["Rien que pour vous","La maison et les vignes quand vous étiez enfant."],["Rien que pour vous","Un souvenir de vos parents au travail dans les vignes."],["Rien que pour vous","Comment est venue l'idée de faire notre propre vin, en famille ?"],["Rien que pour vous","Ce qui a le plus changé depuis vos premières vendanges."],["Rien que pour vous","Le nom « Les Vins de Mano » : qui l'a trouvé, et quand ?"]],
+gendre:[["Rien que pour vous","Votre toute première vendange dans la famille : comment ça s'est passé ?"],["Rien que pour vous","Ce qu'on ne vous avait pas dit avant d'entrer dans cette famille."],["Rien que pour vous","Le moment où vous vous êtes senti vraiment de la famille."],["Rien que pour vous","Ce que vous avez apporté, vous, aux vendanges."]],
+cousin:[["Rien que pour vous","Par quelle branche de la famille êtes-vous relié aux Vins de Mano ?"],["Rien que pour vous","Votre premier souvenir aux Bonnetières, à Pommiers."],["Rien que pour vous","Une réunion de famille autour d'une bouteille de Mano : racontez."],["Rien que pour vous","Ce que vous dites aux autres quand vous parlez du vin de la famille."],["Rien que pour vous","Une recette ou une habitude de votre côté de la famille qu'on devrait connaître."]],
+ami:[["Rien que pour vous","Comment êtes-vous arrivé aux vendanges de la famille, la première fois ?"],["Rien que pour vous","Ce qui vous fait revenir chaque année."],["Rien que pour vous","La famille vue de l'extérieur, en une phrase."],["Rien que pour vous","Votre poste préféré : couper, porter, trier, ou trinquer ?"]]
+};
+const ENF=[["Rien que pour toi","Qu'est-ce que tu fais aux vendanges ?"],["Rien que pour toi","Ce que tu préfères manger ce jour-là ?"],["Rien que pour toi","Ton coin préféré : la vigne, la remorque, le cuvage ou le four à pain ?"],["Rien que pour toi","Le vin de Mano, c'est quoi pour toi ?"],["Rien que pour toi","Qu'est-ce que tu aimes le plus chez Mano ?"],["Rien que pour toi","Fais un dessin ou une photo de la vigne, de la remorque ou de Mano. Écris ici ce que c'est, et envoie l'image à Thomas !"],["En un mot","La couleur du raisin ?",null,1],["En un mot","Le bruit des vendanges ?",null,1],["En un mot","Un animal qui ressemblerait au vin de Mano ?",null,1]];
+const ORDRE=["Tout","Qui es-tu ?","Mano","Les vendanges","Le vin","À table","Les lieux","Archives","En un mot"];
+const $=s=>document.querySelector(s);
+const etat={prenom:"",role:"",rep:{},passees:[],envoyees:0,parties:[]};
+let liste=Q.slice(),filtre="Tout",courante=null;
+const cle=q=>q[0]+"|"+q[1];
+function sauver(){try{localStorage.setItem("jeu-mano",JSON.stringify(etat))}catch(e){}}
+function charger(){try{const s=JSON.parse(localStorage.getItem("jeu-mano")||"null");if(s&&s.prenom)Object.assign(etat,s)}catch(e){}}
+function speciales(p){const n=p.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");let x=[];if(/\bmano\b|marie.?noelle/.test(n))x=x.concat(SPECIAL.mano);if(/jean.?mi|jean.?michel/.test(n))x=x.concat(SPECIAL.jeanmi);return x}
+function bravo(t){const b=$("#bravo");b.textContent=t;b.classList.add("vu");clearTimeout(bravo.t);bravo.t=setTimeout(()=>b.classList.remove("vu"),1800)}
+function nb(){return Object.keys(etat.rep).length}
+function fleur(i,anim){const f=document.createElement("img");f.src="fleur.svg";f.alt="";const h=48+((i*37)%30);f.style.height=h+"px";f.style.left=(((i*61)%92)+2)+"%";f.style.setProperty("--r",(((i*13)%17)-8)+"deg");if(!anim)f.style.animation="none",f.style.transform="rotate("+((((i*13)%17)-8))+"deg)";$("#fleurs").appendChild(f)}
+function champ(){const c=$("#fleurs");c.querySelectorAll("img").forEach(x=>x.remove());const n=nb();c.querySelector(".vide").hidden=n>0;for(let i=0;i<n;i++)fleur(i,false)}
+function compte(){const n=nb();$("#compte").textContent=n?n+(n>1?" coquelicots":" coquelicot"):"Aucun coquelicot pour l'instant";$("#finir").hidden=n===0}
+function themes(){const t=$("#themes");t.textContent="";const pres=[...new Set(liste.map(q=>q[0]))];const extra=pres.filter(x=>!ORDRE.includes(x));["Tout"].concat(extra,ORDRE.filter(x=>x!=="Tout"&&pres.includes(x))).forEach(o=>{const b=document.createElement("button");b.type="button";b.textContent=o==="Tout"?"Au hasard":o;b.setAttribute("aria-pressed",o===filtre);b.onclick=()=>{filtre=o;themes();suivante()};t.appendChild(b)})}
+function suivante(){let dispo=liste.filter(q=>!etat.rep[cle(q)]&&(filtre==="Tout"||q[0]===filtre));let fraiches=dispo.filter(q=>!etat.passees.includes(cle(q))&&(!courante||cle(q)!==cle(courante)));if(!fraiches.length){etat.passees=[];fraiches=dispo.filter(q=>!courante||cle(q)!==cle(courante));if(!fraiches.length)fraiches=dispo}
+if(!fraiches.length){if(filtre!=="Tout"){bravo("Thème terminé, bravo !");filtre="Tout";themes();return suivante()}return fin()}
+// priorité aux questions spéciales
+const sp=fraiches.filter(q=>!ORDRE.includes(q[0]));courante=(filtre==="Tout"&&sp.length&&Math.random()<.5)?sp[0]:fraiches[Math.floor(Math.random()*fraiches.length)];effeuiller()}
+const PET=[[0,"#E8403F"],[90,"#D93436"],[180,"#E8403F"],[270,"#C42A3A"]];let restants=0;
+function petale(a,c,i){const g=document.createElementNS("http://www.w3.org/2000/svg","path");g.setAttribute("d","M150 150 C104 138 66 92 82 50 C98 10 202 10 218 50 C234 92 196 138 150 150Z");g.setAttribute("fill",c);g.setAttribute("class","petale");const w=document.createElementNS("http://www.w3.org/2000/svg","g");w.setAttribute("transform","rotate("+(a+((i*7)%11)-5)+" 150 150)");w.appendChild(g);const ar=(a+((i*7)%11)-5)*Math.PI/180;g.dataset.dx=((i%2?1:-1)*(30+i*12))+"px";g.dataset.rot=(i%2?1:-1)*(35+i*10)+"deg";g.w=w;return g}
+function effeuiller(){$("#palier").hidden=true;$(".actions").hidden=false;const p=$("#pavot"),G=$("#petales");G.textContent="";PET.forEach(([a,c],i)=>G.appendChild(petale(a,c,i).w));restants=PET.length;p.classList.remove("ouvert","nait");void p.offsetWidth;p.classList.add("nait");$("#theme-a").textContent=courante[0];$("#effeuiller").hidden=false;$("#carte").hidden=true;$("#valider").disabled=true;stopMicro()}
+function arracher(g){if(g.classList.contains("tombe"))return;g.style.setProperty("--dx",g.dataset.dx);g.style.setProperty("--rot",g.dataset.rot);g.classList.add("tombe");restants--;}
+function ouvrir(){if(!restants||$("#effeuiller").hidden)return;[...document.querySelectorAll("#petales .petale:not(.tombe)")].forEach((g,i)=>setTimeout(()=>arracher(g),i*45));if(navigator.vibrate)try{navigator.vibrate(15)}catch(e){}$("#pavot").classList.add("ouvert");setTimeout(()=>{$("#effeuiller").hidden=true;afficher()},matchMedia("(prefers-reduced-motion:reduce)").matches?0:520)}
+function afficher(){const c=$("#carte");c.hidden=false;c.classList.remove("entre");void c.offsetWidth;c.classList.add("entre");$("#theme").textContent=courante[0];$("#question").textContent=courante[1];const a=$("#aide");a.hidden=!courante[2];a.textContent=courante[2]||"";$("#zone").classList.toggle("mot",!!courante[3]);const t=$("#texte");t.value="";t.placeholder=courante[3]?"Un mot, pas plus…":"Votre réponse…";$("#valider").disabled=true;stopMicro()}
+function valider(){const v=$("#texte").value.trim();if(!v)return;etat.rep[cle(courante)]={t:courante[0],q:courante[1],r:v};sauver();fleur(nb()-1,true);$("#fleurs .vide").hidden=true;compte();const n=nb();if(n%8===0){return palier(n)}bravo(["Planté !","Joli.","Merci !","Un de plus.","Ça pousse."][n%5]);suivante()}
+function palier(n){stopMicro();$("#carte").hidden=true;$("#effeuiller").hidden=true;$("#palier-titre").textContent=n+" coquelicots. Bravo "+etat.prenom+"\u00a0!";$("#palier").hidden=false;$(".actions").hidden=true;$("#finir").hidden=true;window.scrollTo(0,0)}
+function reprendre(){$("#palier").hidden=true;$(".actions").hidden=false;compte();suivante()}
+function passer(){if(courante)etat.passees.push(cle(courante));sauver();suivante()}
+function texteReponses(seulNouv){return Object.entries(etat.rep).filter(([k])=>!seulNouv||!(etat.parties||[]).includes(k)).map(([k,x])=>x).map(x=>x.t+" · "+x.q+"\n"+x.r).join("\n\n")}
+function fin(){stopMicro();$("#jeu").classList.remove("actif");$("#fin").classList.add("actif");const n=nb();$("#fin-titre").textContent=n?etat.prenom+", "+n+(n>1?" coquelicots.":" coquelicot."):"Votre champ.";$("#fin-texte").textContent=n?"Voici ce que vous avez planté. Ajoutez des photos si vous voulez, envoyez le tout à Thomas, et revenez quand vous voulez pour en ajouter.":"Vous n'avez encore rien planté. Revenez au jeu pour répondre à une première question.";const r=$("#recap");r.textContent="";Object.values(etat.rep).forEach(x=>{const li=document.createElement("li"),q=document.createElement("p"),p=document.createElement("p");q.className="q";q.textContent=x.q;p.className="r";p.textContent=x.r;li.append(q,p);r.appendChild(li)});$("#copier").disabled=!n;majBoutons();$("#etat").textContent="";window.scrollTo(0,0)}
+const photos=[];
+async function reduire(f){try{const bmp=await createImageBitmap(f);const k=Math.min(1,1600/Math.max(bmp.width,bmp.height));const c=document.createElement("canvas");c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);const b=await new Promise(res=>c.toBlob(res,"image/jpeg",.82));return b?new File([b],(f.name||"photo").replace(/\.[^.]+$/,"")+".jpg",{type:"image/jpeg"}):f}catch(e){return f}}
+function vignettes(){const u=$("#vignettes");u.textContent="";photos.forEach((p,i)=>{const li=document.createElement("li"),im=document.createElement("img"),b=document.createElement("button");im.src=p.url;im.alt="Photo "+(i+1);b.type="button";b.textContent="×";b.setAttribute("aria-label","Retirer la photo "+(i+1));b.onclick=()=>{URL.revokeObjectURL(p.url);photos.splice(i,1);vignettes()};li.append(im,b);u.appendChild(li)});$(".ajout").lastChild.textContent=photos.length?"Ajouter d'autres photos":"Ajouter des photos";$(".ajout").style.display=photos.length>=6?"none":"";majBoutons()}
+async function ajouter(e){const fs=[...e.target.files].slice(0,6-photos.length);e.target.value="";for(const f of fs){const r=await reduire(f);photos.push({file:r,url:URL.createObjectURL(r)})}vignettes()}
+function majBoutons(){const ok=nb()>0||photos.length>0;$("#envoyer").disabled=!ok;$("#partager").hidden=!(navigator.share&&ok)}
+async function envoyer(){const b=$("#envoyer"),e=$("#etat");b.disabled=true;b.textContent="Envoi en cours…";e.className="etat";e.textContent="";try{if(!/netlify\.app$|lesvinsdemano/.test(location.hostname))throw 0;const corps=new FormData();corps.append("form-name","jeu-famille");corps.append("prenom",etat.prenom+(etat.role?" ("+etat.role+")":""));const nouv=Object.keys(etat.rep).filter(k=>!(etat.parties||[]).includes(k));if(!nouv.length&&!photos.length){b.disabled=false;b.textContent="Envoyer à Thomas";e.textContent="Tout est déjà envoyé. Répondez à de nouvelles questions pour en envoyer d'autres.";return}corps.append("nombre",String(nouv.length));corps.append("reponses",texteReponses(true));corps.append("pot","");photos.forEach((p,i)=>corps.append("photo"+(i+1),p.file));const r=await fetch("/",{method:"POST",body:corps});if(!r.ok)throw 0;const nr=nouv.length,np=photos.length;etat.parties=(etat.parties||[]).concat(nouv);etat.envoyees=nb();sauver();e.textContent="";merci(nr,np);photos.splice(0).forEach(p=>URL.revokeObjectURL(p.url));vignettes()}catch(x){e.className="etat erreur";e.textContent="L'envoi n'a pas marché d'ici. Utilisez « Envoyer par message » ou « Copier mes réponses », puis collez-les dans un message à Thomas.";$("#partager").hidden=!navigator.share}b.disabled=false;b.textContent="Envoyer à Thomas"}
+function merci(nr,np){$("#fin").classList.remove("actif");$("#merci").classList.add("actif");const parts=[];if(nr)parts.push(nr+(nr>1?" réponses":" réponse"));if(np)parts.push(np+(np>1?" photos":" photo"));$("#merci-titre").textContent="C'est bien arrivé\u00a0!";$("#merci-texte").textContent="Thomas a bien reçu "+(parts.join(" et ")||"votre envoi")+". Merci "+etat.prenom+"\u00a0!";const c=$("#merci-champ");c.textContent="";const n=Math.min(Math.max(nr,5),24);for(let i=0;i<n;i++){const f=document.createElement("img");f.src="fleur.svg";f.alt="";f.style.height=(56+((i*37)%50))+"px";f.style.left=(((i*53)%90)+3)+"%";f.style.setProperty("--r",(((i*13)%17)-8)+"deg");f.style.animationDelay=(i*60)+"ms";c.appendChild(f)}window.scrollTo(0,0)}
+async function partager(){const d={title:"Le jeu de Mano",text:"Le jeu de Mano, réponses de "+etat.prenom+"\n\n"+texteReponses()};const fs=photos.map(p=>p.file);if(fs.length&&navigator.canShare&&navigator.canShare({files:fs}))d.files=fs;try{await navigator.share(d)}catch(e){}}
+async function copier(){const t="Le jeu de Mano, réponses de "+etat.prenom+"\n\n"+texteReponses();try{await navigator.clipboard.writeText(t);$("#etat").className="etat";$("#etat").textContent="Copié. Collez-le dans un message à Thomas."}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");$("#etat").textContent="Copié. Collez-le dans un message à Thomas."}catch(_){}a.remove()}}
+// Micro (dictée du navigateur)
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let reco=null,base="";
+function stopMicro(){if(reco){try{reco.stop()}catch(e){}}}
+function micro(){if(reco){stopMicro();return}reco=new SR();reco.lang="fr-FR";reco.interimResults=true;reco.continuous=true;const t=$("#texte");base=t.value?t.value.replace(/\s*$/," "):"";reco.onresult=ev=>{let fin="",prov="";for(let i=0;i<ev.results.length;i++){(ev.results[i].isFinal?(fin+=ev.results[i][0].transcript):(prov+=ev.results[i][0].transcript))}t.value=base+fin+prov;$("#valider").disabled=!t.value.trim()};reco.onend=()=>{reco=null;$("#micro").classList.remove("ecoute");$("#micro span").textContent="Raconter à voix haute"};reco.onerror=ev=>{if(ev.error==="not-allowed"){$("#micro").hidden=true;bravo("Micro refusé. Vous pouvez écrire.")}};try{reco.start();$("#micro").classList.add("ecoute");$("#micro span").textContent="J'écoute… touchez pour arrêter"}catch(e){reco=null}}
+// Démarrage
+charger();
+const pr=$("#prenom");pr.value=etat.prenom||"";if(etat.role){const x=document.querySelector("input[name=role][value="+etat.role+"]");if(x)x.checked=true}$("#commencer").disabled=!pr.value.trim();
+pr.oninput=()=>$("#commencer").disabled=!pr.value.trim();
+pr.onkeydown=e=>{if(e.key==="Enter"&&pr.value.trim())$("#commencer").click()};
+$("#commencer").onclick=()=>{etat.prenom=pr.value.trim();const ro=document.querySelector("input[name=role]:checked");etat.role=ro?ro.value:"";sauver();liste=etat.role==="enfant"?ENF.slice():Q.concat(ROLE[etat.role]||[],speciales(etat.prenom));$("#salut").textContent="Bonjour "+etat.prenom;$("#accueil").classList.remove("actif");$("#jeu").classList.add("actif");champ();compte();themes();suivante();window.scrollTo(0,0)};
+$("#texte").oninput=e=>$("#valider").disabled=!e.target.value.trim();
+$("#valider").onclick=valider;$("#palier-fin").onclick=fin;$("#palier-suite").onclick=reprendre;$("#pavot").onclick=ouvrir;$("#pavot").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();ouvrir()}};$("#passer").onclick=passer;$("#finir").onclick=fin;
+$("#envoyer").onclick=envoyer;$("#fichiers").onchange=ajouter;$("#partager").onclick=partager;$("#copier").onclick=copier;
+$("#merci-suite").onclick=()=>{$("#merci").classList.remove("actif");$("#jeu").classList.add("actif");$("#palier").hidden=true;$(".actions").hidden=false;champ();compte();themes();suivante()};
+$("#rejouer").onclick=()=>{$("#fin").classList.remove("actif");$("#jeu").classList.add("actif");$("#palier").hidden=true;$(".actions").hidden=false;champ();compte();themes();suivante()};
+if(SR){$("#micro").hidden=false;$("#micro").onclick=micro}
+</script>
+</body>
+</html>
