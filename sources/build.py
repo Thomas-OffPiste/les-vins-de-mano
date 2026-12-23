@@ -21,7 +21,7 @@ MENU=[("La bière","Gabriel Charrin","Il a créé Les Brassés à Nantes, en 201
 ("Les fleurs","Mathilde Thollet","Elle les cultive dans le Beaujolais, dans sa ferme de fleurs. La table est faite.",todo("Le nom de la ferme, et le lien")),
 ("L'autre vin","Charly, son mari","Ouvrier de vigne, et maintenant vigneron : il a ses vignes et son vin, La Charrette Versée, à Cogny. On goûte les deux, on ne compare pas.",'<a href="https://www.instagram.com/domainedelacharretteversee/" target="_blank" rel="noopener">@domainedelacharretteversee</a>'),
 ("La musique","Mathieu Thollet","Pour après le fromage. Et plutôt fort : son groupe, Dead Acid People, joue du stoner rock.",'<a href="https://deadacidpeople.bandcamp.com/" target="_blank" rel="noopener">Écouter Dead Acid People</a> '+todo("Son instrument")),
-("La peinture","Bernadette Depondt et Michel Thollet","Tous les deux peignent. Leurs toiles sont régulièrement accrochées au cuvage, entre les cuves et les tonneaux.",todo("Une photo de leurs toiles ?")),
+("La peinture","Bernadette Depondt et Michèle Thollet","Toutes les deux peignent. Leurs toiles sont régulièrement accrochées au cuvage, entre les cuves et les tonneaux.",todo("Une photo de leurs toiles ?")),
 ("La cuisine","Les cousines et les tantes","Toutes excellentes. On ne fera pas de classement.",todo("Une recette de chacune ?"))]
 def menu(full): return '<ul class="carte">'+''.join(f'<li><span>{a}</span><h3>{b}</h3>'+(f'<p>{c}</p><p class="plus">{d}</p>' if full else '')+'</li>' for a,b,c,d in MENU)+'</ul>'
 FILM=f"""<section class="film" id="film"><div class="large"><div><h2>Septembre 2015, le film.</h2><p>Le tracteur, les seaux, la cuve, les étiquettes. Tout y est, en trois minutes et demie. Restez jusqu'au bout : c'est Mano qui goûte.</p></div></div>
