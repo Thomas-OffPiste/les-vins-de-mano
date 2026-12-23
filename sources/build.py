@@ -35,10 +35,10 @@ P['index']=('Les Vins de Mano, beaujolais de famille à Pommiers','Mano, c’est
 {img('domaine','Les vignes, la maison en pierre derrière les arbres, et la remorque rouge des vendangeurs qui passe en dessous','(max-width:900px) 100vw, 60vw',eager=True)}</section>
 
 <section class="mosaique" aria-label="La famille en photos">
-{fig('remorque','Toute la famille assise sur la remorque du tracteur','(max-width:760px) 100vw, 66vw','m1')}
-<div class="m2"><h2>La famille au complet, ou presque.</h2><p>Charrin, Thollet, Depondt. Trois noms, une remorque.</p></div>
+{fig('septembre','Les vendangeurs dispersés dans les rangs, entre les seaux et les caisses rouges','(max-width:760px) 100vw, 66vw','m1')}
+<div class="m2"><h2>La famille au complet, ou presque.</h2><p>Charrin, Thollet, Depondt. Trois noms, les mêmes rangs.</p></div>
 {fig('sourire','Un visage à l’envers au-dessus d’une caisse de raisin','(max-width:760px) 100vw, 33vw','m3')}
-{fig('coucou','Des bras qui saluent depuis la remorque, en 2015','(max-width:760px) 50vw, 42vw','m4')}
+{fig('cuve-tous','Le tri à plusieurs au cuvage','(max-width:760px) 50vw, 42vw','m4')}
 {fig('cave-famille','Dégustation à la cave autour d’un tonneau','(max-width:760px) 50vw, 33vw','m5')}
 {fig('rires','Un rire entre deux grappes','(max-width:760px) 50vw, 25vw','m6')}
 {fig('vendange-rang','Des vendangeurs accroupis dans un rang de vigne','(max-width:760px) 50vw, 25vw','m7')}
@@ -87,12 +87,12 @@ frise=[('Avant',('mano','Mano dans la cave, la main sur un tonneau'),f"Les vigne
 ('2005',('etiquette-2005','Étiquette Fleur du beaujolais 2005, cuvée mano','archive'),"Les 70 ans de Mano. Pour l'occasion, la famille remplit sa première barrique : le fût de chêne est né, sous le nom « Fleur du beaujolais, cuvée mano ». Les 30 avril et 1er mai, on ouvre le cuvage pour le faire goûter."),
 ('2006',('invitation-2006','Invitation du 8 mai 2006 à déguster le beaujolais, avec les quatre fleurs','archive'),"Le 8 mai, l'invitation promet « une cuvée spéciale ». En novembre, on accroche aussi des œuvres au cuvage : les sculptures de Martine Wasner et les peintures d'Amélie Depondt."),
 ('2014',('medaille-2014','Diplôme de la médaille d’or de l’International du Gamay 2014','archive'),"Médaille d'or à l'International du Gamay, pour le rouge 2011. Le diplôme est bien au nom des Vins de Mano."),
-('2015',('film-affiche','La remorque des vendangeurs tirée par un vieux tracteur vert, devant le cuvage'),"""On filme les vendanges du premier seau au dernier carton. <a href="index.html#film">Voir le film</a>"""),
+('2015',('pause','La pause du casse-croûte, debout autour de la remorque, au bout des rangs'),"""On filme les vendanges du premier seau au dernier carton. <a href="index.html#film">Voir le film</a>"""),
 ('2024',('tshirts','La famille en t-shirts à coquelicots, sous les ballons'),"En septembre, la famille pose en t-shirt assorti, avec les coquelicots de l'étiquette dessus."),
 ('2026',('coquelicots','Des coquelicots dans l’herbe haute'),"Mano a fêté ses 91 ans cette année. Le coquelicot, sa fleur, devient celle de la maison.")]
 P['la-famille']=('La famille','Mano, ses vignes, Jean-Michel à la cave, et toute la famille autour : l’histoire des Vins de Mano.',f"""
 <section class="large tete"><h1>La famille au complet.</h1><p class="chapo">Les Charrin, les Thollet, les Depondt. Une grand-mère, ses enfants, ses gendres, ses petits-enfants, et les amis qui savent tenir un sécateur.</p></section>
-<figure class="pleine">{img('remorque-2','Toute la famille assise sur la remorque, derrière le tracteur vert')}</figure>
+<figure class="pleine">{img('vendange-ciel','Les vendangeurs au milieu des vignes, vus du ciel, avec une maison en pierre au bord')}</figure>
 
 <section class="large portrait">{img('mano-verre','Mano goûte le vin dans la cave, en 2015','(max-width:760px) 100vw, 40vw')}
 <div><h2>Mano</h2><p class="chapo">Marie-Noëlle Charrin, pour l'état civil. Mano, pour tout le monde.</p><p>C'est notre grand-mère. Les vignes sont les siennes, et avant elle, celles de son père. Elle aime les coquelicots, et elle aime son vin. C'était déjà écrit en 2007 sur notre premier site : elle l'affectionne « tout particulièrement ».</p><p>En 2020, sur la fiche du Nouveau, on a écrit que la famille était une ruche et que Mano en était la reine. Sous sa photo, il y avait juste : « Mémé la reine ».</p><p>Ici, en 2015, elle goûte dans la cave, à la toute fin de notre film des vendanges. C'est elle qui a le dernier mot.</p><p>{todo('Ses souvenirs, avec ses mots à elle. À recueillir à Noël')}</p></div></section>
@@ -102,7 +102,7 @@ P['la-famille']=('La famille','Mano, ses vignes, Jean-Michel à la cave, et tout
 <section class="large eric">{img('eric','Éric Depondt au volant du tracteur vert, avec la famille dans la remorque','(max-width:760px) 100vw, 40vw')}<div><h2>Éric, au volant.</h2><p class="chapo">Éric Depondt aide un peu à tout. Et quand il faut sortir le tracteur, c'est lui qui conduit.</p><p>Là, il a l'air sérieux. C'est qu'il y a du monde derrière.</p></div></section>
 
 <section class="large vendanges"><h2>Aux vendanges, tout le monde s'y met.</h2><p class="chapo">Fin août ou début septembre, on distribue les seaux et les sécateurs. Les uns coupent, les autres portent. Puis tout le monde trie au cuvage, et quelqu'un doit laver les caisses.</p></section>
-<section class="bande">{img('rires','Une vendangeuse rit, une grappe à la main','33vw')}{img('coucou','La remorque salue, en 2015','50vw')}{img('cuve-tous','Le tri à plusieurs au cuvage','33vw')}{img('vendange-rang','Des vendangeurs accroupis dans un rang de vigne','50vw')}{img('vendange-ciel','Les vendangeurs au milieu des vignes, vus du ciel, avec une maison en pierre au bord','50vw')}{img('remorque-village','La famille serrée sur la remorque, entre deux murs de pierre','33vw')}</section>
+<section class="bande">{img('rires','Une vendangeuse rit, une grappe à la main','33vw')}{img('couper','Une vendangeuse coupe une grappe au-dessus de son seau','50vw')}{img('cuve-tous','Le tri à plusieurs au cuvage','33vw')}{img('vendange-rang','Des vendangeurs accroupis dans un rang de vigne','50vw')}{img('septembre','Les vendangeurs dispersés dans les rangs, entre les seaux et les caisses rouges','50vw')}{img('caisse-matin','Une caisse rouge pleine de raisin, au soleil du matin','33vw')}</section>
 
 <section class="etapes journee"><div class="large etapes-tete"><div><h2>Une journée de vendanges.</h2><p class="chapo">Sur notre premier site, on écrivait : « du panier à la hotte, de la hotte à la benne ». Aujourd'hui, ce sont des seaux et des caisses rouges. Le reste n'a pas bougé.</p></div>{FL}</div>
 <ol class="rail" tabindex="0" aria-label="Une journée de vendanges, du matin au soir">{''.join(f'<li>{img(a,d,"(max-width:760px) 78vw, 360px")}<h3>{b}</h3><p>{c}</p></li>' for a,b,c,d in JOUR)}</ol></section>
@@ -153,7 +153,7 @@ P['le-lieu']=('Le lieu','Nos parcelles de gamay autour de Pommiers, dans le Beau
 <section class="large vignes"><div><h2>Pas une vigne, des vignes.</h2>{img('parcelle','Le bout d’une parcelle vu du ciel, avec des caisses rouges pleines posées au bord du chemin','(max-width:760px) 100vw, 45vw')}</div><div><p>Ce serait plus simple à raconter avec un seul grand champ. En vrai, ce sont plusieurs parcelles. Entre deux, on remonte sur la remorque.</p><p>Celle qu'on connaît le mieux s'appelle La Gonthière, à quelques minutes de la maison. Elle est plantée depuis 1950. Au fil des ans, la moitié des ceps ont laissé la place à des jeunes, et les deux âges poussent côte à côte.</p><p>Les jeunes donnent des grains juteux et fruités. Les vieux, des grains plus petits, plus sucrés, avec plus de tanins. Que du gamay, des deux côtés.</p><dl><div><dt>Sol</dt><dd>Léger : silice, limon, argile</dd></div><div><dt>Pente</dt><dd>3 %, tournée vers l'est</dd></div></dl><p style="margin-top:26px">{todo('Le nom des autres parcelles, et leur petite histoire')}</p></div></section>
 <figure class="pleine large-vue">{img('rangs-large','Vue panoramique des rangs de vigne, avec les vendangeurs au milieu')}</figure>
 
-<section class="galerie">{img('panorama','Les parcelles et le hameau vus de haut','60vw','g1')}{img('virage','La remorque pleine de vendangeurs sur la route, entre deux parcelles, vue du ciel','33vw','g2')}{img('caisses-rang','Des caisses de vendange rouges posées au milieu d’un rang de vigne','33vw','g3')}{img('soir','Les vignes rousses au coucher du soleil','33vw','g4')}{img('portail','La vallée vue à travers un portail en fer','33vw','g5')}</section>
+<section class="galerie">{img('panorama','Les parcelles et le hameau vus de haut','60vw','g1')}{img('remorque-caisses','Les caisses pleines alignées sur la remorque, vues du ciel','33vw','g2')}{img('caisses-rang','Des caisses de vendange rouges posées au milieu d’un rang de vigne','33vw','g3')}{img('soir','Les vignes rousses au coucher du soleil','33vw','g4')}{img('portail','La vallée vue à travers un portail en fer','33vw','g5')}</section>
 
 {SAISONS}
 
