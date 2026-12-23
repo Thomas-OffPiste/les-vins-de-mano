@@ -21,6 +21,7 @@ MENU=[("La bière","Gabriel Charrin","Il a créé Les Brassés à Nantes, en 201
 ("Les fleurs","Mathilde Thollet","Elle les cultive dans le Beaujolais, dans sa ferme de fleurs. La table est faite.",todo("Le nom de la ferme, et le lien")),
 ("L'autre vin","Charly, son mari","Ouvrier de vigne, et maintenant vigneron : il a ses vignes et son vin, La Charrette Versée, à Cogny. On goûte les deux, on ne compare pas.",'<a href="https://www.instagram.com/domainedelacharretteversee/" target="_blank" rel="noopener">@domainedelacharretteversee</a>'),
 ("La musique","Mathieu Thollet","Pour après le fromage. Et plutôt fort : son groupe, Dead Acid People, joue du stoner rock.",'<a href="https://deadacidpeople.bandcamp.com/" target="_blank" rel="noopener">Écouter Dead Acid People</a> '+todo("Son instrument")),
+("La peinture","Bernadette Depondt et Michel Thollet","Tous les deux peignent. Leurs toiles sont régulièrement accrochées au cuvage, entre les cuves et les tonneaux.",todo("Une photo de leurs toiles ?")),
 ("La cuisine","Les cousines et les tantes","Toutes excellentes. On ne fera pas de classement.",todo("Une recette de chacune ?"))]
 def menu(full): return '<ul class="carte">'+''.join(f'<li><span>{a}</span><h3>{b}</h3>'+(f'<p>{c}</p><p class="plus">{d}</p>' if full else '')+'</li>' for a,b,c,d in MENU)+'</ul>'
 FILM=f"""<section class="film" id="film"><div class="large"><div><h2>Septembre 2015, le film.</h2><p>Le tracteur, les seaux, la cuve, les étiquettes. Tout y est, en trois minutes et demie. Restez jusqu'au bout : c'est Mano qui goûte.</p></div></div>
@@ -81,17 +82,17 @@ P['index']=('Les Vins de Mano, beaujolais de famille à Pommiers','Mano, c’est
 <section class="large venir"><div><h2>Vous passez dans le coin ?</h2><p class="chapo">Le cuvage est à Pommiers, au-dessus d'Anse, à une trentaine de kilomètres de Lyon.</p><p><a class="bouton" href="nous-trouver.html">Nous trouver</a></p></div>{CARTE.replace('loupe','loupe1')}</section>
 """)
 
-frise=[('Avant',('mano','Mano dans la cave, la main sur un tonneau'),f"Les vignes sont dans la famille depuis longtemps : celles du père de Mano, puis celles de Mano. Un vigneron du coin les travaille, et il fait aussi notre vin. Au cuvage, Jean, le mari de Mano, réceptionne la vendange et mesure le degré avec l'ébulliomètre de son père. {todo('À demander à Noël : les années, les anecdotes')}"),
-('1950',('rangs-hiver','Les rangs de vigne en hiver, sous un ciel bleu'),"La Gonthière est plantée, à Pommiers. On y vendange toujours."),
-('Puis',('etiquette-2007','Étiquette Beaujolais 2007, trois tonneaux gravés, mis en bouteille à la propriété Charrin','archive'),f"Le vigneron part à la retraite. La famille ne garde qu'une vigne, La Gonthière, et décide de la travailler elle-même. Ce sont les trois gendres, Jean-Michel, Éric et Robert, qui s'y mettent. Les premières cuvées n'ont pas encore de nom : c'est le beaujolais de la famille, mis en bouteille à la propriété, aux Bonnetières, sous une étiquette à trois tonneaux. {todo('L’année de la retraite du vigneron ? À demander à Noël')}"),
-('2005',('etiquette-2005','Étiquette Fleur du beaujolais 2005, cuvée mano','archive'),"Les 70 ans de Mano. Pour l'occasion, la famille remplit sa première barrique : le fût de chêne est né. Sur l'étiquette, en petit : « cuvée mano ». C'est la première fois que son nom apparaît sur une bouteille. Les 30 avril et 1er mai, on ouvre le cuvage pour le faire goûter."),
-('2006',('invitation-2006','Invitation du 8 mai 2006 à déguster le beaujolais, avec les quatre fleurs','archive'),"Le 8 mai, l'invitation promet « une cuvée spéciale ». En novembre, on accroche aussi des œuvres au cuvage : les sculptures de Martine Wasner et les peintures d'Amélie Depondt."),
-('2007',('bouteilles','Les bouteilles des Vins de Mano'),"Le nom est resté : ce sont désormais Les Vins de Mano, en deux cuvées. Le Nouveau pour le plaisir immédiat, le fût de chêne pour ceux qui savent attendre. La même année, un premier site raconte tout ça."),
-('2014',('medaille-2014','Diplôme de la médaille d’or de l’International du Gamay 2014','archive'),"Médaille d'or à l'International du Gamay, pour le rouge 2011. Le diplôme est bien au nom des Vins de Mano."),
-('2015',('pause','La pause du casse-croûte, debout autour de la remorque, au bout des rangs'),"""On filme les vendanges du premier seau au dernier carton. <a href="index.html#film">Voir le film</a>"""),
-('2019',('caisse-pleine','Une caisse pleine de raisin'),"Le 15 août, la grêle. On ne vendange que la moitié. Le Nouveau sera pourtant l'un des meilleurs."),
-('2024',('tshirts','La famille en t-shirts à coquelicots, sous les ballons'),"En septembre, la famille pose en t-shirt assorti, avec les coquelicots de l'étiquette dessus."),
-('2026',('coquelicots','Des coquelicots dans l’herbe haute'),"Mano a fêté ses 91 ans cette année. Le coquelicot, sa fleur, devient celle de la maison.")]
+frise=[('Avant',"Les vignes de la famille",('mano','Mano dans la cave, la main sur un tonneau'),f"Les vignes sont dans la famille depuis longtemps : celles du père de Mano, puis celles de Mano. Un vigneron du coin les travaille, et il fait aussi notre vin. Au cuvage, Jean, le mari de Mano, réceptionne la vendange et mesure le degré avec l'ébulliomètre de son père. {todo('À demander à Noël : les années, les anecdotes')}"),
+('1950',"La Gonthière est plantée",('rangs-hiver','Les rangs de vigne en hiver, sous un ciel bleu'),"À Pommiers, on plante du gamay sur la parcelle. Une bonne partie de ces ceps donne encore notre vin."),
+('Puis',"Les trois gendres s'y mettent",('etiquette-2007','Étiquette Beaujolais 2007, trois tonneaux gravés, mis en bouteille à la propriété Charrin','archive'),f"Le vigneron part à la retraite. La famille ne garde qu'une vigne, La Gonthière, et décide de la travailler elle-même. Ce sont les trois gendres, Jean-Michel, Éric et Robert, qui s'y mettent. Les premières cuvées n'ont pas encore de nom : c'est le beaujolais de la famille, mis en bouteille à la propriété, aux Bonnetières, sous une étiquette à trois tonneaux. {todo('L’année de la retraite du vigneron ? À demander à Noël')}"),
+('2005',"Le nom de Mano sur l'étiquette",('etiquette-2005','Étiquette Fleur du beaujolais 2005, cuvée mano','archive'),"Les 70 ans de Mano. Pour l'occasion, la famille remplit sa première barrique : le fût de chêne est né. Sur l'étiquette, en petit : « cuvée mano ». C'est la première fois que son nom apparaît sur une bouteille. Les 30 avril et 1er mai, on ouvre le cuvage pour le faire goûter."),
+('2006',"Le cuvage ouvre ses portes",('invitation-2006','Invitation du 8 mai 2006 à déguster le beaujolais, avec les quatre fleurs','archive'),"Le 8 mai, l'invitation promet « une cuvée spéciale ». En novembre, on accroche aussi des œuvres au cuvage : les sculptures de Martine Wasner et les peintures d'Amélie Depondt."),
+('2007',"Les Vins de Mano",('deux-cuvees','Les deux bouteilles des Vins de Mano, le Nouveau et le fût de chêne, avec leurs étiquettes à fleurs'),"Le nom est resté : ce sont désormais Les Vins de Mano, en deux cuvées. Le Nouveau pour le plaisir immédiat, le fût de chêne pour ceux qui savent attendre. La même année, un premier site raconte tout ça."),
+('2014',"Une médaille d'or",('medaille-2014','Diplôme de la médaille d’or de l’International du Gamay 2014','archive'),"Médaille d'or à l'International du Gamay, pour le rouge 2011. Le diplôme est bien au nom des Vins de Mano."),
+('2015',"Les vendanges en film",('pause','La pause du casse-croûte, debout autour de la remorque, au bout des rangs'),"""On filme les vendanges du premier seau au dernier carton. <a href="index.html#film">Voir le film</a>"""),
+('2019',"La grêle",('caisse-pleine','Une caisse pleine de raisin'),"Le 15 août, la grêle. On ne vendange que la moitié. Le Nouveau sera pourtant l'un des meilleurs."),
+('2024',"En t-shirt assorti",('tshirts','La famille en t-shirts à coquelicots, sous les ballons'),"En septembre, la famille pose en t-shirt assorti, avec les coquelicots de l'étiquette dessus."),
+('2026',"Le coquelicot",('coquelicots','Des coquelicots dans l’herbe haute'),"Mano a fêté ses 91 ans cette année. Le coquelicot, sa fleur, devient celle de la maison.")]
 P['la-famille']=('La famille','Mano, ses vignes, Jean-Michel à la cave, et toute la famille autour : l’histoire des Vins de Mano.',f"""
 <section class="large tete"><h1>La famille au complet.</h1><p class="chapo">Les Charrin, les Thollet, les Depondt. Une grand-mère, ses enfants, ses gendres, ses petits-enfants, et les amis qui savent tenir un sécateur.</p></section>
 <figure class="pleine">{img('vendange-ciel','Les vendangeurs au milieu des vignes, vus du ciel, avec une maison en pierre au bord')}</figure>
@@ -122,10 +123,11 @@ P['la-famille']=('La famille','Mano, ses vignes, Jean-Michel à la cave, et tout
 </ul></div></section>
 
 
-<section class="frise" id="histoire"><div class="large frise-grille">
-<div class="frise-fixe"><h2>Depuis le début.</h2><p class="frise-annee" aria-hidden="true"><span>{frise[0][0]}</span></p>
-<ol class="frise-axe">{''.join(f'<li><button type="button" data-i="{k}"><span>{a}</span></button></li>' for k,(a,b,c) in enumerate(frise))}</ol></div>
-<ol class="frise-chap">{''.join(f'<li data-i="{k}"><figure class="{(b[2] if len(b)>2 else "")}">{img(b[0],b[1],"(max-width:900px) 100vw, 50vw")}</figure><h3>{a}</h3><p>{c}</p></li>' for k,(a,b,c) in enumerate(frise))}</ol>
+<section class="hfilm" id="histoire" style="height:{len(frise)*70+100}vh"><div class="h-colle">
+<div class="h-photos">{''.join(f'<figure class="h-ph {(b[2] if len(b)>2 else "")}" data-i="{k}">{img(b[0],b[1],"(max-width:760px) 100vw, 55vw")}</figure>' for k,(a,t,b,c) in enumerate(frise))}</div>
+<div class="large h-cadre"><div class="h-texte"><h2>Depuis le début.</h2><p class="frise-annee h-annee" aria-hidden="true"><span>{frise[0][0]}</span></p>
+<ol class="h-chap">{''.join(f'<li data-i="{k}"><h3><span class="h-an">{a}. </span>{t}</h3><p>{c}</p></li>' for k,(a,t,b,c) in enumerate(frise))}</ol></div></div>
+<nav class="large h-nav" aria-label="Les dates de l’histoire"><div class="h-barre"><span></span></div><ol>{''.join(f'<li><button type="button" data-i="{k}">{a}</button></li>' for k,(a,t,b,c) in enumerate(frise))}</ol></nav>
 </div></section>
 
 <figure class="pleine four">{img('four-pains','Le four à bois allumé : des saucissons briochés bien dorés devant, une pizza, une grande marmite et des plats au fond')}</figure>
@@ -228,10 +230,6 @@ CHEMIN=('<section class="saisons chemin" aria-label="De la grappe à l’étique
 
 P['le-vin']=('Le vin','Un Beaujolais Nouveau et un beaujolais élevé en fût : comment la famille de Mano fait son vin, de la grappe à l’étiquette.',f"""
 <section class="large tete avec-photo"><div><h1>Et le vin, dans tout ça.</h1><p class="chapo">Du gamay et rien d'autre, coupé à la main. Une vendange, et deux façons de s'en servir : en boire une partie tout de suite, faire patienter l'autre.</p></div>{img('grappe','Une grappe de gamay mûre sous ses feuilles','(max-width:760px) 100vw, 45vw',eager=True)}</section>
-{CHEMIN}
-
-<figure class="pleine">{img('caisse-pleine','Une caisse rouge pleine de raisin, au bout d’un rang')}</figure>
-<section class="large noms"><h2>Ils ont eu d'autres noms.</h2><div><p class="chapo">Au début, le Nouveau s'appelait le Fruit du beaujolais, et la cuvée en fût de chêne, la Fleur du beaujolais.</p><p>Le Fruit se boit tout de suite. La Fleur, on l'a faite pour les 70 ans de Mano. Les noms ont disparu des étiquettes. Les fleurs, elles, sont restées.</p></div></section>
 <section class="vin" id="nouveau"><div class="large">{img('bouteille-nouveau','La bouteille de Beaujolais Nouveau 2026 et un verre, sur un tonneau de la cave','(max-width:760px) 100vw, 50vw')}
 <div class="vin-texte"><h2>Le Nouveau</h2>
 <p class="chapo">Vendangé à la fin de l'été, ouvert au troisième jeudi de novembre. C'est le premier verre de l'année.</p><p>Il ne cherche pas à impressionner. Il raconte l'été qu'on vient de passer, avec du fruit et de la fraîcheur. En 2020, sur sa fiche, on l'a appelé « le vin des copains ». On n'a pas trouvé mieux depuis.</p>
@@ -242,6 +240,9 @@ P['le-vin']=('Le vin','Un Beaujolais Nouveau et un beaujolais élevé en fût : 
 <p class="chapo">C'est le vin de l'anniversaire, celui des 70 ans de Mano, en 2005.</p><p>On ne garde que le jus de presse, le cœur de la vendange, et on le confie au chêne pendant que Jean-Michel taille la vigne. Au printemps, ce n'est plus le même vin. Il attend quelques mois à la cave avant d'être vendu. Ensuite, oubliez-le quelques années : il y gagne.</p>
 </div></div><div class="large fiche"><h3>Sa carte d'identité</h3><dl><div><dt>La vigne</dt><dd>La même vendange que le Nouveau : du gamay de Pommiers, coupé à la main.</dd></div><div><dt>La vinification</dt><dd>Le jus de presse seul, le plus coloré et le plus concentré. Il termine sa fermentation en barrique.</dd></div><div><dt>L'élevage</dt><dd>Six mois en barrique de chêne, chauffe moyenne, à la cave.</dd></div><div><dt>La dégustation</dt><dd>Robe profonde. Nez vanillé, délicatement boisé. Bouche ronde et structurée, sur les fruits rouges et le sous-bois.</dd></div><div><dt>Le service</dt><dd>Autour de 14 °C, la température de la cave. Ouvrez-le un peu avant de passer à table. Il se garde plusieurs années, et c'est même conseillé : dans la famille, on a ouvert un 2009 en 2023.</dd></div><div><dt>Le degré</dt><dd>Il change avec les années : autour de 13 % vol., précisé sur l'étiquette.</dd></div></dl></div></section>
 
+{CHEMIN}
+
+<figure class="pleine">{img('caisse-pleine','Une caisse rouge pleine de raisin, au bout d’un rang')}</figure>
 <section class="barrique"><div class="large"><div><h2>L'élevage en fût de chêne.</h2><p class="chapo">Six mois en barrique, dans la fraîcheur de la cave. C'est ce temps-là qui change tout.</p>
 <p>Le chêne est un bois légèrement poreux. Il laisse passer très peu d'oxygène, juste assez pour assouplir les tanins et arrondir la bouche. Il apporte aussi ses propres arômes : un boisé discret, des notes de vanille.</p>
 <p>Tout est une question d'équilibre. Le bois doit accompagner le fruit du gamay, jamais le couvrir.</p>
@@ -255,6 +256,7 @@ P['le-vin']=('Le vin','Un Beaujolais Nouveau et un beaujolais élevé en fût : 
 
 <section class="lexique"><div class="large"><h2>Pour parler comme au cuvage.</h2><dl><div><dt>Le gamay</dt><dd>Le cépage du Beaujolais. Peau noire, jus blanc : c'est la macération qui donne la couleur.</dd></div><div><dt>Le primeur</dt><dd>Un vin mis en vente l'année même de sa récolte. Le Beaujolais Nouveau en est un.</dd></div><div><dt>La macération semi-carbonique</dt><dd>Les grappes entrent entières en cuve. Celles du fond s'écrasent, celles du dessus commencent à fermenter de l'intérieur. C'est de là que vient ce fruit si franc.</dd></div><div><dt>Le paradis</dt><dd>Le jus qui coule du pressoir, encore doux. On le goûte, évidemment.</dd></div><div><dt>Le gène</dt><dd>Ce qui reste du raisin une fois pressé. Ici, on y cuit le saucisson.</dd></div><div><dt>Les tanins</dt><dd>Ce qui accroche un peu la langue. Le bois et le temps les assouplissent.</dd></div><div><dt>La robe, le nez, la bouche</dt><dd>La couleur, les odeurs, le goût. Toujours dans cet ordre.</dd></div><div><dt>Le mâchon</dt><dd>Le casse-croûte lyonnais : de la charcuterie et un verre de beaujolais. Servi le matin, oui.</dd></div></dl></div></section>
 
+<section class="large noms"><h2>Ils ont eu d'autres noms.</h2><div><p class="chapo">Au début, le Nouveau s'appelait le Fruit du beaujolais, et la cuvée en fût de chêne, la Fleur du beaujolais.</p><p>Le Fruit se boit tout de suite. La Fleur, on l'a faite pour les 70 ans de Mano. Les noms ont disparu des étiquettes. Les fleurs, elles, sont restées.</p></div></section>
 <section class="large etiquettes"><h2>Vingt ans d'étiquettes.</h2><p class="chapo">Des tonneaux, puis des fleurs.</p><ul>
 <li><img src="img/etiquette-2007.webp" width="729" height="900" loading="lazy" alt="Étiquette Beaujolais 2007, trois tonneaux gravés sous une voûte, mis en bouteille à la propriété Charrin, Les Bonnetières, Pommiers"><h3>Longtemps</h3><p>L'étiquette classique : trois tonneaux, un filet doré, et l'adresse de la famille, Les Bonnetières, à Pommiers. Elle a habillé les bouteilles pendant des années, celle-ci date de 2007.</p></li>
 <li><img src="img/etiquette-2005.webp" width="1024" height="768" loading="lazy" alt="Étiquette 2005 avec quatre anthuriums"><h3>2005</h3><p>Quatre anthuriums, et « cuvée mano » écrit en petit.</p></li>
@@ -306,7 +308,8 @@ NAV=[('la-famille','La famille'),('le-lieu','Le lieu'),('le-vin','Le vin'),('age
 def head(cur): return f'''<a class="saut" href="#contenu">Aller au contenu</a>
 <header class="entete"><div class="large"><a class="marque" href="index.html"><img src="img/logo.svg" width="247" height="92" alt="Les Vins de Mano, accueil"></a>
 <button type="button" class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav id="nav" aria-label="Navigation principale">{''.join(f'<a href="{a}.html"'+(' aria-current="page"' if a==cur else '')+f'>{b}</a>' for a,b in NAV)}<a class="langue" href="@LANGUE@" hreflang="en" lang="en">English</a></nav></div></header>'''
+<nav id="nav" aria-label="Navigation principale">{''.join(f'<a href="{a}.html"'+(' aria-current="page"' if a==cur else '')+f'>{b}</a>' for a,b in NAV)}<a class="langue" href="@LANGUE@" hreflang="en" lang="en">English</a></nav></div>
+<nav class="ariane" aria-label="Fil d'Ariane" data-k="{cur}"><ol class="large"><li><a href="index.html">Accueil</a></li><li class="a-page" aria-current="page">@PAGE@</li><li class="a-sec" hidden></li></ol></nav></header>'''
 FOOT=f'''<footer><div class="large"><img src="img/logo-complet-blanc.svg" width="247" height="96" alt="Les Vins de Mano, Pommiers, Beaujolais" loading="lazy">
 <p>Familles Charrin, Thollet et Depondt<br>342 chemin des Bonnetières, 69480 Pommiers</p>
 <nav aria-label="Pied de page">{''.join(f'<a href="{a}.html">{b}</a>' for a,b in NAV)}<a href="https://www.facebook.com/lesvinsdemano" target="_blank" rel="noopener">Facebook</a><a href="mentions-legales.html">Mentions légales</a></nav>
@@ -333,6 +336,7 @@ def page(k,t,d,b):
 <main id="contenu">{b}</main>
 {FOOT}
 <script src="{r}site.js"></script></body></html>'''
+    h=h.replace('@PAGE@',t)
     if k=='404': h=re.sub(r'(src|href)="(img/|[a-z-]+\.html)',r'\1="/\2',h)
     return typo(h)
 EN={'index':'index','la-famille':'family','le-lieu':'place','le-vin':'wine','agenda':'year','nous-trouver':'find-us','merci':'thank-you','404':'404','mentions-legales':'legal'}
@@ -395,7 +399,7 @@ for x in('style.css','site.js'): shutil.copy(S+x,A+x)
 ids={'index':'accueil','le-vin':'vin','la-famille':'famille','le-lieu':'lieu','nous-trouver':'trouver','agenda':'agenda','mentions-legales':'mentions'}
 allp={**P,'mentions-legales':EXTRA['mentions-legales']}
 views=''.join(f'<div class="vue" id="v-{ids[k]}" data-titre="{t}"{"" if k=="index" else " hidden"}>{b}</div>' for k,(t,d,b) in allp.items())
-body=head('')+f'<main id="contenu">{views}</main>'+FOOT
+body=head('').replace('@PAGE@','')+f'<main id="contenu">{views}</main>'+FOOT
 for k,i in ids.items(): body=re.sub(rf'href="{k}\.html(#\w+)?"',lambda m:f'href="{m.group(1) or "#"+i}"',body)
 body=body.replace('data-netlify="true" netlify-honeypot="site-web"','').replace('action="merci.html"','')
 fr=typo(body.replace('@LANGUE@','#en')); en=traduire(fr).replace('hreflang="en" lang="en">English','hreflang="fr" lang="fr">Français')

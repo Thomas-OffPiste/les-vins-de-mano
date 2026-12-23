@@ -216,3 +216,46 @@ if(vues.length){
 // Dans l'aperçu, les deux langues sont dans la même page
 function monter(l){document.documentElement.lang=l;document.getElementById('racine').innerHTML=document.getElementById('page-'+l).innerHTML;demarrer()}
 document.getElementById('racine')?monter('fr'):demarrer();
+
+// L'histoire, en film : photos, année et texte suivent le défilement
+document.querySelectorAll('.hfilm').forEach(sec=>{const doux=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const ph=[...sec.querySelectorAll('.h-ph')], tx=[...sec.querySelectorAll('.h-chap li')], bt=[...sec.querySelectorAll('.h-nav button')],
+    barre=sec.querySelector('.h-barre span'), an=sec.querySelector('.h-annee'), N=ph.length-1, cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+  let cur=-1, tick=false;
+  const annee=i=>{if(i===cur)return;const bas=i>cur;cur=i;const v=an.querySelector('span:not(.sort)'),n=document.createElement('span');n.textContent=bt[i].textContent;
+    if(!doux){an.textContent='';an.appendChild(n);return}
+    n.className='entre';if(!bas)n.style.transform='translateY(-105%)';an.appendChild(n);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{n.className='';n.style.transform='';if(v){v.classList.add('sort');if(!bas)v.style.transform='translateY(105%)';setTimeout(()=>v.remove(),650)}}))};
+  const rendre=()=>{tick=false;
+    const r=sec.getBoundingClientRect(), tot=r.height-innerHeight, p=cl(-r.top/tot), s=p*N, k=Math.round(s);
+    ph.forEach((e,i)=>{const d=s-i;e.style.opacity=cl(1.6-Math.abs(d)*2.2);e.style.transform=doux?'scale('+(1.08-.08*cl(d+.5))+')':''});
+    tx.forEach((e,i)=>{const d=s-i, o=cl(1.4-Math.abs(d)*2.6);e.style.opacity=o;e.style.visibility=o>0?'visible':'hidden';e.style.transform=doux?'translateY('+(-d*40)+'px)':''});
+    bt.forEach((e,i)=>{e.classList.toggle('actif',i===k);e.classList.toggle('passe',i<k)});
+    barre.style.width=(p*100)+'%';annee(k);
+    if(innerWidth<=760){const b=bt[k];b.parentNode.parentNode.scrollTo({left:b.parentNode.offsetLeft-20,behavior:'auto'})}};
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(rendre)}},{passive:true});addEventListener('resize',rendre);
+  bt.forEach((b,i)=>b.addEventListener('click',()=>{const r=sec.getBoundingClientRect(), tot=r.height-innerHeight;window.scrollTo({top:scrollY+r.top+tot*i/N+2,behavior:doux?'smooth':'auto'})}));
+  rendre();
+});
+
+// Fil d'Ariane : la page, puis la section en cours de lecture
+(()=>{const ar=document.querySelector('.ariane');if(!ar)return;const pg=ar.querySelector('.a-page'),sec=ar.querySelector('.a-sec');let tick=false;
+  const zone=()=>document.querySelector('.vue:not([hidden])')||document.querySelector('main');
+  const maj=()=>{tick=false;const z=zone(),v=z.classList&&z.classList.contains('vue');
+    if(v){const accueil=z.id==='v-accueil'||z===document.querySelector('.vue');ar.classList.toggle('cache',accueil);pg.textContent=z.dataset.titre||''}
+    let t='';const lim=(ar.getBoundingClientRect().bottom||100)+40;
+    z.querySelectorAll('h2').forEach(h=>{if(h.getBoundingClientRect().top<lim&&h.offsetParent)t=h.textContent.replace(/[.!]$/,'')});
+    if(t&&t!==pg.textContent){sec.textContent=t;sec.hidden=false}else sec.hidden=true};
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(maj)}},{passive:true});addEventListener('hashchange',()=>setTimeout(maj,60));maj();})();
+
+// Verrou d'âge : une seule fois par navigateur
+(()=>{let ok=false;try{ok=localStorage.getItem('mano-majeur')==='1'}catch(e){}if(ok)return;
+  const en=document.documentElement.lang==='en', T=en?{h:'Welcome to Les Vins de Mano.',p:'This website is about wine. To come in, you must be of legal drinking age in your country (18 in France).',o:'I am 18 or over',n:'Not yet',nh:'Come back a little later.',np:'This website is for adults only. Until then, there is always grape juice.',e:'Alcohol abuse is dangerous for your health. Drink responsibly.'}:{h:'Bienvenue chez les Vins de Mano.',p:"Ce site parle de vin. Pour entrer, il faut avoir l'âge légal pour boire de l'alcool dans votre pays (18 ans en France).",o:"J'ai 18 ans ou plus",n:'Pas encore',nh:'Revenez un peu plus tard.',np:"Ce site est réservé aux adultes. En attendant, il y a le jus de raisin.",e:"L'abus d'alcool est dangereux pour la santé, à consommer avec modération."};
+  const logo=(document.querySelector('.marque img')||{}).src||'img/logo.svg';
+  const d=document.createElement('div');d.className='age';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','age-t');
+  d.innerHTML=`<div class="age-boite"><img src="${logo}" alt="" width="180" height="67"><h2 id="age-t">${T.h}</h2><p>${T.p}</p><div class="age-choix"><button type="button" class="oui">${T.o}</button><button type="button" class="non">${T.n}</button></div><p class="age-evin">${T.e}</p></div>`;
+  document.body.appendChild(d);document.documentElement.classList.add('age-ouvert');
+  const b=d.querySelector('.oui');setTimeout(()=>b.focus(),50);
+  b.addEventListener('click',()=>{try{localStorage.setItem('mano-majeur','1')}catch(e){}d.remove();document.documentElement.classList.remove('age-ouvert')});
+  d.querySelector('.non').addEventListener('click',()=>{d.querySelector('h2').textContent=T.nh;d.querySelector('p').textContent=T.np;d.querySelector('.age-choix').remove()});
+})();
