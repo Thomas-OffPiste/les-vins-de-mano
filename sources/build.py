@@ -108,7 +108,7 @@ P['la-famille']=('La famille','Mano, ses vignes, Jean-Michel à la cave, et tout
 
 <section class="etapes journee"><div class="large etapes-tete"><div><h2>Une journée de vendanges.</h2><p class="chapo">Sur notre premier site, on écrivait : « du panier à la hotte, de la hotte à la benne ». Aujourd'hui, ce sont des seaux et des caisses rouges. Le reste n'a pas bougé.</p></div>{FL}</div>
 <ol class="rail" tabindex="0" aria-label="Une journée de vendanges, du matin au soir">{''.join(f'<li>{img(a,d,"(max-width:760px) 78vw, 360px")}<h3>{b}</h3><p>{c}</p></li>' for a,b,c,d in JOUR)}</ol></section>
-<section class="anecdotes"><div class="large"><div class="anecdotes-tete"><h2>Ce qu'on se raconte au cuvage.</h2><p class="chapo">On a posé des questions à toute la famille. Voilà ce qui revient, d'une année sur l'autre.</p></div><ul>
+<section class="anecdotes"><div class="large"><div class="anecdotes-tete"><h2>Ce qu'on se raconte, de la vigne au cuvage.</h2><p class="chapo">On a posé des questions à toute la famille. Voilà ce qui revient, d'une année sur l'autre.</p></div><ul>
 <li><h3>« Tête dans le cep ! »</h3><p>La consigne du matin. Il y a une variante, plus directe : « Je ne veux voir que des culs ! » Ça veut dire la même chose : on se baisse et on coupe.</p></li>
 <li><h3>Le casse-croûte de 10 heures</h3><p>En haut du premier rang. Saucisson, fromage, un verre de rouge, et du chocolat. Certaines années, une compote de pêches de vigne.</p></li>
 <li><h3>La salade de patates de Mano</h3><p>Tout le monde la cite. La recette est un secret. On sait seulement qu'il y a des pommes de terre, des œufs durs, du cervelas et de la mayonnaise. Le reste, demandez à Mano.</p></li>
