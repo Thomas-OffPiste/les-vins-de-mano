@@ -346,3 +346,5 @@ form .bouton{margin-top:26px}.cache{position:absolute;left:-9999px}.retour{margi
 .c-svg{display:block;width:100%;height:auto;overflow:visible}
 .c-bouteille,.c-capsule,.c-etiq{transform-box:view-box}
 @media(max-width:760px){.chemin{height:920vh}.c-place{width:44vw;top:10%}.chemin .s-nav ol{display:none}}
+.anecdotes{background:var(--voile);padding-block:clamp(64px,8vw,110px)}.anecdotes-tete{display:grid;grid-template-columns:1fr 1fr;gap:16px 64px;align-items:end;margin-bottom:clamp(32px,4vw,56px)}.anecdotes ul{list-style:none;margin:0;padding:0;columns:3 280px;column-gap:clamp(24px,3vw,48px)}.anecdotes li{break-inside:avoid;border-top:2px solid var(--coquelicot);padding:18px 0 34px}.anecdotes h3{font-family:Lora,serif;font-style:italic;font-weight:600;font-size:clamp(21px,1.8vw,25px);color:var(--profond);margin:0 0 10px}.anecdotes p{margin:0;font-size:17px;line-height:1.6}
+@media (max-width:760px){.anecdotes-tete{grid-template-columns:1fr}}
